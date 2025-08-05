@@ -1,0 +1,157 @@
+<svg width="1000" height="800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Definir estilos -->
+  <defs>
+    <style>
+      .table-box { fill: #E3F2FD; stroke: #1976D2; stroke-width: 2; }
+      .table-header { fill: #1976D2; }
+      .pk-text { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #D32F2F; }
+      .fk-text { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #FF6F00; }
+      .attr-text { font-family: Arial, sans-serif; font-size: 11px; fill: #000; }
+      .table-name { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: white; text-anchor: middle; }
+      .relation-line { stroke: #424242; stroke-width: 2; fill: none; }
+      .relation-text { font-family: Arial, sans-serif; font-size: 10px; fill: #D32F2F; font-weight: bold; }
+    </style>
+  </defs>
+  
+  <!-- Título -->
+  <text x="500" y="25" style="font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; text-anchor: middle;">Diseño Lógico Relacional - Universidad</text>
+  
+  <!-- Tabla PERSONA -->
+  <rect x="50" y="60" width="200" height="140" class="table-box" rx="5"/>
+  <rect x="50" y="60" width="200" height="25" class="table-header" rx="5"/>
+  <text x="150" y="77" class="table-name">PERSONA</text>
+  
+  <text x="60" y="100" class="pk-text">ID_Persona (PK)</text>
+  <text x="60" y="115" class="attr-text">Nombre</text>
+  <text x="60" y="130" class="attr-text">Direccion</text>
+  <text x="60" y="145" class="attr-text">Telefono</text>
+  <text x="60" y="160" class="attr-text">Email</text>
+  <text x="60" y="175" class="attr-text">Tipo_Persona</text>
+  <text x="60" y="190" class="attr-text">Estado</text>
+  
+  <!-- Tabla PROFESOR -->
+  <rect x="300" y="60" width="200" height="110" class="table-box" rx="5"/>
+  <rect x="300" y="60" width="200" height="25" class="table-header" rx="5"/>
+  <text x="400" y="77" class="table-name">PROFESOR</text>
+  
+  <text x="310" y="100" class="fk-text">ID_Persona (FK)</text>
+  <text x="310" y="115" class="attr-text">Departamento</text>
+  <text x="310" y="130" class="attr-text">Dedicacion</text>
+  
+  <!-- Tabla ALUMNO -->
+  <rect x="550" y="60" width="200" height="110" class="table-box" rx="5"/>
+  <rect x="550" y="60" width="200" height="25" class="table-header" rx="5"/>
+  <text x="650" y="77" class="table-name">ALUMNO</text>
+  
+  <text x="560" y="100" class="fk-text">ID_Persona (FK)</text>
+  <text x="560" y="115" class="attr-text">Num_Expediente</text>
+  <text x="560" y="130" class="attr-text">Titulacion</text>
+  <text x="560" y="145" class="fk-text">ID_Centro (FK)</text>
+  
+  <!-- Tabla PERSONAL -->
+  <rect x="800" y="60" width="180" height="95" class="table-box" rx="5"/>
+  <rect x="800" y="60" width="180" height="25" class="table-header" rx="5"/>
+  <text x="890" y="77" class="table-name">PERSONAL</text>
+  
+  <text x="810" y="100" class="fk-text">ID_Persona (FK)</text>
+  <text x="810" y="115" class="attr-text">Categoria_Profesional</text>
+  <text x="810" y="130" class="fk-text">ID_Unidad_Admin (FK)</text>
+  
+  <!-- Tabla CENTRO -->
+  <rect x="300" y="250" width="200" height="110" class="table-box" rx="5"/>
+  <rect x="300" y="250" width="200" height="25" class="table-header" rx="5"/>
+  <text x="400" y="267" class="table-name">CENTRO</text>
+  
+  <text x="310" y="290" class="pk-text">ID_Centro (PK)</text>
+  <text x="310" y="305" class="attr-text">Nombre</text>
+  <text x="310" y="320" class="attr-text">Direccion</text>
+  <text x="310" y="335" class="attr-text">Telefono</text>
+  
+  <!-- Tabla UNIDAD_ADMINISTRATIVA -->
+  <rect x="650" y="250" width="220" height="110" class="table-box" rx="5"/>
+  <rect x="650" y="250" width="220" height="25" class="table-header" rx="5"/>
+  <text x="760" y="267" class="table-name">UNIDAD_ADMINISTRATIVA</text>
+  
+  <text x="660" y="290" class="pk-text">ID_Unidad_Admin (PK)</text>
+  <text x="660" y="305" class="attr-text">Nombre</text>
+  <text x="660" y="320" class="attr-text">Descripcion</text>
+  <text x="660" y="335" class="attr-text">Responsable</text>
+  
+  <!-- Tabla PROFESOR_CENTRO (Relación M:M) -->
+  <rect x="50" y="250" width="200" height="95" class="table-box" rx="5"/>
+  <rect x="50" y="250" width="200" height="25" class="table-header" rx="5"/>
+  <text x="150" y="267" class="table-name">PROFESOR_CENTRO</text>
+  
+  <text x="60" y="290" class="fk-text">ID_Persona (FK)</text>
+  <text x="60" y="305" class="fk-text">ID_Centro (FK)</text>
+  <text x="60" y="320" class="attr-text">Fecha_Inicio</text>
+  <text x="60" y="335" class="attr-text">Horario</text>
+  
+  <!-- Líneas de relación -->
+  
+  <!-- PERSONA -> PROFESOR -->
+  <line x1="250" y1="100" x2="300" y2="100" class="relation-line"/>
+  <text x="275" y="95" class="relation-text">1:1</text>
+  
+  <!-- PERSONA -> ALUMNO -->
+  <line x1="250" y1="130" x2="550" y2="115" class="relation-line"/>
+  <text x="400" y="115" class="relation-text">1:1</text>
+  
+  <!-- PERSONA -> PERSONAL -->
+  <line x1="250" y1="160" x2="800" y2="115" class="relation-line"/>
+  <text x="525" y="130" class="relation-text">1:1</text>
+  
+  <!-- CENTRO -> ALUMNO -->
+  <line x1="500" y1="290" x2="650" y2="145" class="relation-line"/>
+  <text x="575" y="210" class="relation-text">1:M</text>
+  
+  <!-- CENTRO -> PROFESOR_CENTRO -->
+  <line x1="300" y1="305" x2="250" y2="305" class="relation-line"/>
+  <text x="275" y="300" class="relation-text">1:M</text>
+  
+  <!-- PROFESOR -> PROFESOR_CENTRO -->
+  <line x1="300" y1="130" x2="150" y2="250" class="relation-line"/>
+  <text x="210" y="190" class="relation-text">1:M</text>
+  
+  <!-- UNIDAD_ADMINISTRATIVA -> PERSONAL -->
+  <line x1="760" y1="250" x2="890" y2="155" class="relation-line"/>
+  <text x="825" y="200" class="relation-text">1:M</text>
+  
+  <!-- Restricciones de integridad -->
+  <rect x="50" y="400" width="900" height="200" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="60" y="420" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold;">RESTRICCIONES DE INTEGRIDAD:</text>
+  
+  <text x="70" y="445" style="font-family: Arial, sans-serif; font-size: 12px; font-weight: bold;">Claves Primarias:</text>
+  <text x="80" y="460" style="font-family: Arial, sans-serif; font-size: 11px;">• PERSONA: ID_Persona</text>
+  <text x="80" y="475" style="font-family: Arial, sans-serif; font-size: 11px;">• CENTRO: ID_Centro</text>
+  <text x="80" y="490" style="font-family: Arial, sans-serif; font-size: 11px;">• UNIDAD_ADMINISTRATIVA: ID_Unidad_Admin</text>
+  <text x="80" y="505" style="font-family: Arial, sans-serif; font-size: 11px;">• PROFESOR_CENTRO: (ID_Persona, ID_Centro)</text>
+  
+  <text x="450" y="445" style="font-family: Arial, sans-serif; font-size: 12px; font-weight: bold;">Claves Foráneas:</text>
+  <text x="460" y="460" style="font-family: Arial, sans-serif; font-size: 11px;">• PROFESOR.ID_Persona → PERSONA.ID_Persona</text>
+  <text x="460" y="475" style="font-family: Arial, sans-serif; font-size: 11px;">• ALUMNO.ID_Persona → PERSONA.ID_Persona</text>
+  <text x="460" y="490" style="font-family: Arial, sans-serif; font-size: 11px;">• ALUMNO.ID_Centro → CENTRO.ID_Centro</text>
+  <text x="460" y="505" style="font-family: Arial, sans-serif; font-size: 11px;">• PERSONAL.ID_Persona → PERSONA.ID_Persona</text>
+  <text x="460" y="520" style="font-family: Arial, sans-serif; font-size: 11px;">• PERSONAL.ID_Unidad_Admin → UNIDAD_ADMIN.ID_Unidad_Admin</text>
+  <text x="460" y="535" style="font-family: Arial, sans-serif; font-size: 11px;">• PROFESOR_CENTRO.ID_Persona → PROFESOR.ID_Persona</text>
+  <text x="460" y="550" style="font-family: Arial, sans-serif; font-size: 11px;">• PROFESOR_CENTRO.ID_Centro → CENTRO.ID_Centro</text>
+  
+  <text x="70" y="535" style="font-family: Arial, sans-serif; font-size: 12px; font-weight: bold;">Restricciones de Dominio:</text>
+  <text x="80" y="550" style="font-family: Arial, sans-serif; font-size: 11px;">• Tipo_Persona IN ('PROFESOR', 'ALUMNO', 'PERSONAL')</text>
+  <text x="80" y="565" style="font-family: Arial, sans-serif; font-size: 11px;">• Dedicacion IN ('COMPLETA', 'PARCIAL', 'CATEDRA')</text>
+  <text x="80" y="580" style="font-family: Arial, sans-serif; font-size: 11px;">• Un alumno solo puede estar en un centro</text>
+  
+  <!-- Leyenda -->
+  <rect x="50" y="650" width="300" height="80" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="60" y="670" style="font-family: Arial, sans-serif; font-size: 12px; font-weight: bold;">LEYENDA:</text>
+  <text x="70" y="690" class="pk-text">PK = Clave Primaria</text>
+  <text x="70" y="705" class="fk-text">FK = Clave Foránea</text>
+  <text x="70" y="720" style="font-family: Arial, sans-serif; font-size: 11px;">Las líneas indican relaciones entre tablas</text>
+  
+  <!-- Notas adicionales -->
+  <rect x="400" y="650" width="550" height="80" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="410" y="670" style="font-family: Arial, sans-serif; font-size: 12px; font-weight: bold;">NOTAS DEL DISEÑO:</text>
+  <text x="420" y="690" style="font-family: Arial, sans-serif; font-size: 11px;">• Se usa herencia por tabla por subclase para PROFESOR, ALUMNO y PERSONAL</text>
+  <text x="420" y="705" style="font-family: Arial, sans-serif; font-size: 11px;">• PROFESOR_CENTRO maneja la relación M:M entre profesores y centros</text>
+  <text x="420" y="720" style="font-family: Arial, sans-serif; font-size: 11px;">• Cada subentidad tiene una relación 1:1 con PERSONA</text>
+</svg>

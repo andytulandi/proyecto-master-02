@@ -1,0 +1,128 @@
+<svg width="800" height="500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Definir estilos -->
+  <defs>
+    <style>
+      .entity-box { fill: #E3F2FD; stroke: #1976D2; stroke-width: 2; }
+      .relation-diamond { fill: #FFF3E0; stroke: #F57C00; stroke-width: 2; }
+      .attribute-circle { fill: #F1F8E9; stroke: #388E3C; stroke-width: 1.5; }
+      .key-attribute { fill: #FFEBEE; stroke: #D32F2F; stroke-width: 2; }
+      .text-entity { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; text-anchor: middle; }
+      .text-attribute { font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+      .text-relation { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; text-anchor: middle; }
+      .connection-line { stroke: #424242; stroke-width: 1.5; fill: none; }
+      .cardinality { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #D32F2F; }
+    </style>
+  </defs>
+  
+  <!-- Título -->
+  <text x="400" y="25" class="text-entity" style="font-size: 18px;">Diseño Lógico: Proveedor - Piezas</text>
+  
+  <!-- Entidad PROVEEDOR -->
+  <rect x="50" y="150" width="150" height="60" class="entity-box" rx="5"/>
+  <text x="125" y="185" class="text-entity">PROVEEDOR</text>
+  
+  <!-- Atributos de PROVEEDOR -->
+  <!-- ID_Proveedor (clave primaria) -->
+  <ellipse cx="125" cy="80" rx="45" ry="20" class="key-attribute"/>
+  <text x="125" y="85" class="text-attribute">ID_Proveedor</text>
+  <line x1="125" y1="100" x2="125" y2="150" class="connection-line"/>
+  
+  <!-- Nombre -->
+  <ellipse cx="40" cy="120" rx="30" ry="15" class="attribute-circle"/>
+  <text x="40" y="125" class="text-attribute">Nombre</text>
+  <line x1="55" y1="130" x2="90" y2="155" class="connection-line"/>
+  
+  <!-- Dirección -->
+  <ellipse cx="210" cy="120" rx="35" ry="15" class="attribute-circle"/>
+  <text x="210" y="125" class="text-attribute">Dirección</text>
+  <line x1="195" y1="130" x2="160" y2="155" class="connection-line"/>
+  
+  <!-- Ciudad -->
+  <ellipse cx="40" cy="240" rx="30" ry="15" class="attribute-circle"/>
+  <text x="40" y="245" class="text-attribute">Ciudad</text>
+  <line x1="55" y1="230" x2="90" y2="205" class="connection-line"/>
+  
+  <!-- Provincia -->
+  <ellipse cx="210" cy="240" rx="35" ry="15" class="attribute-circle"/>
+  <text x="210" y="245" class="text-attribute">Provincia</text>
+  <line x1="195" y1="230" x2="160" y2="205" class="connection-line"/>
+  
+  <!-- Relación SUMINISTRA -->
+  <polygon points="320,160 370,180 320,200 270,180" class="relation-diamond"/>
+  <text x="320" y="185" class="text-relation">SUMINISTRA</text>
+  
+  <!-- Líneas de conexión -->
+  <line x1="200" y1="180" x2="270" y2="180" class="connection-line"/>
+  <line x1="370" y1="180" x2="450" y2="180" class="connection-line"/>
+  
+  <!-- Cardinalidades -->
+  <text x="220" y="175" class="cardinality">1</text>
+  <text x="430" y="175" class="cardinality">M</text>
+  
+  <!-- Entidad PIEZA -->
+  <rect x="450" y="150" width="150" height="60" class="entity-box" rx="5"/>
+  <text x="525" y="185" class="text-entity">PIEZA</text>
+  
+  <!-- Atributos de PIEZA -->
+  <!-- ID_Pieza (clave primaria) -->
+  <ellipse cx="525" cy="80" rx="35" ry="20" class="key-attribute"/>
+  <text x="525" y="85" class="text-attribute">ID_Pieza</text>
+  <line x1="525" y1="100" x2="525" y2="150" class="connection-line"/>
+  
+  <!-- Color -->
+  <ellipse cx="650" cy="120" rx="25" ry="15" class="attribute-circle"/>
+  <text x="650" y="125" class="text-attribute">Color</text>
+  <line x1="635" y1="130" x2="570" y2="155" class="connection-line"/>
+  
+  <!-- Categoría -->
+  <ellipse cx="650" cy="240" rx="35" ry="15" class="attribute-circle"/>
+  <text x="650" y="245" class="text-attribute">Categoría</text>
+  <line x1="635" y1="230" x2="570" y2="205" class="connection-line"/>
+  
+  <!-- Atributo Cantidad en la relación -->
+  <ellipse cx="320" cy="120" rx="35" ry="15" class="attribute-circle"/>
+  <text x="320" y="125" class="text-attribute">Cantidad</text>
+  <line x1="320" y1="135" x2="320" y2="160" class="connection-line"/>
+  
+  <!-- Entidad CATEGORÍA (derivada del análisis) -->
+  <rect x="450" y="300" width="150" height="60" class="entity-box" rx="5"/>
+  <text x="525" y="335" class="text-entity">CATEGORÍA</text>
+  
+  <!-- Atributos de CATEGORÍA -->
+  <ellipse cx="525" cy="390" rx="45" ry="20" class="key-attribute"/>
+  <text x="525" y="395" class="text-attribute">Nombre_Cat</text>
+  <line x1="525" y1="370" x2="525" y2="360" class="connection-line"/>
+  
+  <ellipse cx="400" cy="350" rx="25" ry="15" class="attribute-circle"/>
+  <text x="400" y="355" class="text-attribute">Precio</text>
+  <line x1="415" y1="345" x2="450" y2="335" class="connection-line"/>
+  
+  <!-- Relación PERTENECE (Pieza pertenece a Categoría) -->
+  <polygon points="525,240 575,260 525,280 475,260" class="relation-diamond"/>
+  <text x="525" y="265" class="text-relation">PERTENECE</text>
+  
+  <!-- Líneas de conexión Pieza-Categoría -->
+  <line x1="525" y1="210" x2="525" y2="240" class="connection-line"/>
+  <line x1="525" y1="280" x2="525" y2="300" class="connection-line"/>
+  
+  <!-- Cardinalidades Pieza-Categoría -->
+  <text x="535" y="230" class="cardinality">M</text>
+  <text x="535" y="295" class="cardinality">1</text>
+  
+  <!-- Nota explicativa -->
+  <text x="50" y="450" style="font-family: Arial, sans-serif; font-size: 12px; fill: #666;">
+    Nota: El precio está determinado por la categoría (restricción del problema)
+  </text>
+  
+  <!-- Leyenda -->
+  <rect x="600" y="380" width="180" height="100" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="610" y="395" style="font-family: Arial, sans-serif; font-size: 12px; font-weight: bold;">Leyenda:</text>
+  <ellipse cx="620" cy="410" rx="15" ry="8" class="key-attribute"/>
+  <text x="645" y="415" style="font-family: Arial, sans-serif; font-size: 10px;">Clave Primaria</text>
+  <ellipse cx="620" cy="430" rx="15" ry="8" class="attribute-circle"/>
+  <text x="645" y="435" style="font-family: Arial, sans-serif; font-size: 10px;">Atributo</text>
+  <rect x="610" y="445" width="25" height="15" class="entity-box"/>
+  <text x="645" y="455" style="font-family: Arial, sans-serif; font-size: 10px;">Entidad</text>
+  <polygon points="615,465 625,470 615,475 605,470" class="relation-diamond"/>
+  <text x="645" y="472" style="font-family: Arial, sans-serif; font-size: 10px;">Relación</text>
+</svg>
